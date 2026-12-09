@@ -1,0 +1,28 @@
+# IPL Matchday
+
+React + Vite ticket booking demo backed by Supabase PostgreSQL.
+
+## Set up Supabase
+
+1. In Supabase, open **Dashboard → SQL Editor → New Query**.
+2. Paste the contents of [`supabase-setup.sql`](./supabase-setup.sql) and click **Run**. This creates the tables, sample fixtures, row-level security policies, atomic `book_tickets` function, and Realtime publication for `matches`.
+3. In the Supabase project settings, copy the **Project URL** and the **Publishable key** (or legacy `anon` key).
+4. Paste those values into `.env.local`:
+
+   ```dotenv
+   VITE_SUPABASE_URL=https://your-project.supabase.co
+   VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+   ```
+
+   `.env.local` is ignored by Git. Never put a `service_role` key in this frontend app.
+
+## Run locally
+
+```sh
+npm install
+npm run dev
+```
+
+Restart the Vite server after changing environment variables. Matches load from the `matches` table; ticket bookings call the `book_tickets` RPC, which locks the match row and writes the booking and seat deduction in one transaction.
+
+To verify the live connection, open the app, confirm that fixtures appear, submit a valid booking, and check that the seat count decreases in both the UI and **Table Editor**. Supabase Dashboard → **Database → Replication** should show `matches` enabled for Realtime; the setup script enables it automatically when the `supabase_realtime` publication exists.
