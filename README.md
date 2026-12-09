@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # IPL Matchday
 
 React + Vite ticket booking demo backed by Supabase PostgreSQL.
@@ -26,3 +27,6 @@ npm run dev
 Restart the Vite server after changing environment variables. Matches load from the `matches` table; ticket bookings call the `book_tickets` RPC, which locks the match row and writes the booking and seat deduction in one transaction.
 
 To verify the live connection, open the app, confirm that fixtures appear, submit a valid booking, and check that the seat count decreases in both the UI and **Table Editor**. Supabase Dashboard → **Database → Replication** should show `matches` enabled for Realtime; the setup script enables it automatically when the `supabase_realtime` publication exists.
+=======
+# ipl-ticket-booking-react
+>>>>>>> af5dfac493bae080ce4e61d1d6c865f81aefbc07
